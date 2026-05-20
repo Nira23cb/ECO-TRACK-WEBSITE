@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack | Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #e9f9f0; color: #033b2c; overflow-x: hidden; }
+
+    header {
+      background-color: #0c9b63;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      position: sticky; top: 0; z-index: 1000;
+    }
+
+    .logo {
+      display: flex; align-items: center;
+      color: white; font-size: 1.6rem; font-weight: 700;
+    }
+    .logo img {
+      width: 46px; margin-right: 10px;
+      filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3));
+    }
+
+    nav ul { display: flex; list-style: none; gap: 2rem; }
+    nav ul li a {
+      text-decoration: none; color: white; font-weight: 500; transition: 0.3s;
+    }
+    nav ul li a:hover, .active { color: #bfffe2; border-bottom: 2px solid white; padding-bottom: 3px; }
+
+    .hero {
+      min-height: 90vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 2rem;
+      background: linear-gradient(rgba(12, 155, 99, 0.6), rgba(3, 73, 48, 0.7)),
+                  url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80")
+                  no-repeat center/cover;
+      color: #fff;
+    }
+
+    .hero-content { max-width: 800px; }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; font-weight: 700; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; color: #e8fff1; }
+    .btn {
+      background-color: #00c27a; color: white;
+      padding: 0.9rem 2.5rem; border: none; border-radius: 50px;
+      font-size: 1rem; cursor: pointer; font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background-color: #00a86b; transform: translateY(-4px); }
+
+    footer {
+      background-color: #0c9b63; color: white;
+      text-align: center; padding: 1.3rem; font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/4341/4341753.png" alt="EcoTrack logo">
+      EcoTrack
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="add.html">Add Activity</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="tips.html">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Track. Improve. Sustain.</h1>
+      <p>Empower your lifestyle with EcoTrack — monitor your carbon footprint, visualize progress, and embrace sustainability for a cleaner planet 🌍</p>
+      <a href="login.html"><button class="btn">Get Started</button></a>
+    </div>
+  </section>
+
+  <footer>© 2025 <span style="color:#bfffe2;">EcoTrack</span> | Built with 💚 for a sustainable future</footer>
+</body>
+</html>

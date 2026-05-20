@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #e9f9f0; color: #033b2c; min-height: 100vh; }
+
+    header {
+      background-color: #0c9b63; display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%; color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo { display: flex; align-items: center; font-weight: 700; font-size: 1.6rem; }
+    .logo img { width: 45px; margin-right: 10px; }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul li a {
+      color: white; text-decoration: none; font-weight: 500; transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #bfffe2; border-bottom: 2px solid white; padding-bottom: 3px;
+    }
+
+    .dashboard { padding: 2rem 6%; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem; margin-bottom: 3rem;
+    }
+
+    .card {
+      background: white; border-radius: 15px; padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card h3 { color: #0c9b63; font-size: 1rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 1.8rem; font-weight: 700; color: #033b2c; }
+
+    .charts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .chart-box {
+      background: white; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 1rem; text-align: center;
+    }
+
+    canvas { width: 100%; height: 240px !important; }
+
+    footer {
+      text-align: center; padding: 1rem; background: #0c9b63; color: white; margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/4341/4341753.png" alt="logo">
+      EcoTrack
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="add.html">Add Activity</a></li>
+        <li><a href="dashboard.html" style="border-bottom:2px solid white;">Dashboard</a></li>
+        <li><a href="tips.html">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="dashboard">
+    <h1 style="text-align:center; margin-bottom:2rem; color:#033b2c;">Your Eco Impact Dashboard 🌍</h1>
+
+    <div class="stats">
+      <div class="card"><h3>Total CO₂ Saved</h3><p id="co2">-- kg</p></div>
+      <div class="card"><h3>Eco Activities</h3><p id="activities">--</p></div>
+      <div class="card"><h3>Average CO₂ per Activity</h3><p id="average">-- kg</p></div>
+      <div class="card"><h3>Eco Level</h3><p id="level">--</p></div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3>CO₂ Saved by Activity Type</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Recent Activities Trend</h3>
+        <canvas id="lineChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 <span>EcoTrack</span> | Built for a Greener Future 🌿</footer>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("ecoData")) || [];
+
+    const totalCO2 = data.reduce((sum, a) => sum + a.saved, 0);
+    const totalActivities = data.length;
+    const average = totalActivities ? (totalCO2 / totalActivities) : 0;
+
+    document.getElementById("co2").innerText = totalCO2.toFixed(2) + " kg";
+    document.getElementById("activities").innerText = totalActivities;
+    document.getElementById("average").innerText = average.toFixed(2) + " kg";
+
+    let level = "Beginner 🌱";
+    if (totalCO2 > 50) level = "Eco Star 🌿";
+    if (totalCO2 > 100) level = "Green Hero 🌍";
+    if (totalCO2 > 200) level = "Planet Guardian 🌎";
+    document.getElementById("level").innerText = level;
+
+    const categories = ["transport", "tree", "electricity", "recycle", "water"];
+    const categoryNames = {
+      transport: "Transport", tree: "Tree Planting", electricity: "Electricity", recycle: "Recycling", water: "Water Saving"
+    };
+    const categoryTotals = categories.map(cat =>
+      data.filter(a => a.type === cat).reduce((sum, a) => sum + a.saved, 0)
+    );
+
+    // BAR CHART
+    new Chart(document.getElementById("barChart"), {
+      type: "bar",
+      data: {
+        labels: categories.map(c => categoryNames[c]),
+        datasets: [{
+          label: "CO₂ Saved (kg)",
+          data: categoryTotals,
+          backgroundColor: ["#0c9b63", "#20c997", "#74d680", "#bfffe2", "#a4e5c1"],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    // LINE CHART
+    new Chart(document.getElementById("lineChart"), {
+      type: "line",
+      data: {
+        labels: data.map((_, i) => `#${i + 1}`),
+        datasets: [{
+          label: "CO₂ Saved (kg)",
+          data: data.map(a => a.saved),
+          borderColor: "#0c9b63",
+          backgroundColor: "rgba(12,155,99,0.2)",
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: "#0c9b63"
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

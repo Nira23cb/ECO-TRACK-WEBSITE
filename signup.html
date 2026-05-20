@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack | Signup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      height: 100vh;
+      background: linear-gradient(rgba(12,155,99,0.7), rgba(3,73,48,0.8)),
+                  url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=80')
+                  no-repeat center/cover;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.9);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 90%; max-width: 420px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 700; color: #0b6e4f; margin-bottom: 1rem;
+    }
+    .logo img { width: 45px; margin-right: 10px; }
+
+    h2 { margin-bottom: 1.5rem; color: #0b6e4f; }
+
+    input {
+      width: 100%; padding: 0.9rem; margin: 0.7rem 0;
+      border: 1px solid #ccc; border-radius: 8px;
+    }
+
+    button {
+      background-color: #0c9b63; color: white; border: none;
+      width: 100%; padding: 0.9rem; border-radius: 50px;
+      font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    button:hover { background-color: #00a86b; transform: translateY(-2px); }
+
+    p { margin-top: 1rem; color: #033b2c; }
+    a { color: #0c9b63; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/4341/4341753.png" alt="logo">
+      EcoTrack
+    </div>
+    <h2>Create Your Account 🌱</h2>
+    <form onsubmit="event.preventDefault(); window.location.href='add.html';">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</body>
+</html>

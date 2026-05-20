@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack | Green Tips</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #e9f9f0;
+      color: #033b2c;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    header {
+      background: #0c9b63;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.6rem;
+    }
+
+    .logo img {
+      width: 45px;
+      margin-right: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #bfffe2;
+      border-bottom: 2px solid white;
+      padding-bottom: 3px;
+    }
+
+    /* Tips Section */
+    .tips {
+      flex: 1;
+      padding: 3rem 6%;
+      text-align: center;
+    }
+
+    .tips h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #033b2c;
+    }
+
+    .tips p {
+      font-size: 1.05rem;
+      color: #066b4a;
+      margin-bottom: 3rem;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2.5rem;
+      justify-items: center;
+      align-items: stretch;
+    }
+
+    .tip-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      width: 100%;
+      max-width: 310px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    .icon {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .tip-card h3 {
+      color: #0c9b63;
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .tip-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #033b2c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      background: #0c9b63;
+      color: white;
+      margin-top: 3rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .tips h1 {
+        font-size: 1.8rem;
+      }
+      .tips p {
+        font-size: 0.95rem;
+      }
+      .icon {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/4341/4341753.png" alt="logo">
+      EcoTrack
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="add.html">Add Activity</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="tips.html" class="active">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="tips">
+    <h1>🌿 5 Essential Green Living Tips</h1>
+    <p>Practical steps that make your lifestyle eco-friendly, efficient, and planet-positive.</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="icon">🚴‍♂️</div>
+        <h3>1. Use Eco Transport</h3>
+        <p>Walk, cycle, or share rides to cut emissions. You’ll save fuel and stay active too.</p>
+      </div>
+
+      <div class="tip-card">
+        <div class="icon">💡</div>
+        <h3>2. Save Energy</h3>
+        <p>Switch to LEDs, turn off devices, and embrace solar power for long-term energy efficiency.</p>
+      </div>
+
+      <div class="tip-card">
+        <div class="icon">🌳</div>
+        <h3>3. Grow Green</h3>
+        <p>Plant trees or support reforestation drives — they cleanse the air and reduce CO₂ levels.</p>
+      </div>
+
+      <div class="tip-card">
+        <div class="icon">💧</div>
+        <h3>4. Save Water</h3>
+        <p>Fix leaks and reuse greywater. Mindful use protects precious freshwater reserves.</p>
+      </div>
+
+      <div class="tip-card">
+        <div class="icon">♻️</div>
+        <h3>5. Reduce Waste</h3>
+        <p>Refuse single-use plastics and recycle smartly. Every small effort makes a global difference.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 <strong>EcoTrack</strong> | Empowering a Greener Future 💚
+  </footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  color: #064e3b;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  background: #10b981;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+header h1 {
+  font-weight: 700;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+  color: #064e3b;
+  font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #065f46;
+  font-size: 18px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.btn {
+  display: inline-block;
+  background: #059669;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  margin-top: 25px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #047857;
+}
+
+/* Form Section */
+.form-section {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.form-box {
+  background: white;
+  width: 320px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.result {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #047857;
+}
+
+/* Dashboard */
+.dashboard-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+#activityTable {
+  margin: 20px auto;
+  border-collapse: collapse;
+  width: 80%;
+  max-width: 700px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#activityTable th,
+#activityTable td {
+  border: 1px solid #ccc;
+  padding: 12px;
+}
+
+#activityTable th {
+  background: #10b981;
+  color: white;
+}
+
+.total {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #064e3b;
+}
+
+/* Tips */
+.tips-section {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.tips-section ul {
+  list-style-type: disc;
+  max-width: 600px;
+  margin: auto;
+  text-align: left;
+  color: #065f46;
+}
+
+footer {
+  text-align: center;
+  background: #10b981;
+  color: white;
+  padding: 10px 0;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
